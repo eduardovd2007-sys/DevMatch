@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
 
 const prisma = new PrismaClient();
 
@@ -58,8 +59,19 @@ export const loginUser = async (req: Request, res: Response) => {
       return res.status(401).json({ error: 'Contraseña incorrecta' });
     }
 
+    // 3. Generar el Token JWT
+    const secret = process.env.JWT_SECRET || 'mi_clave_secreta_devmatch';
+    const payload = {
+      id: user.id,
+      rol: 'Usuario' // Agregamos un rol por defecto como solicita el profesor
+    };
+    
+    // El token expira en 2 horas
+    const token = jwt.sign(payload, secret, { expiresIn: '2h' });
+
     res.status(200).json({
       mensaje: '¡Inicio de sesión exitoso! Bienvenido a DevMatch',
+      token, // <-- Devolvemos el token JWT al cliente
       usuario: {
         id: user.id,
         nombre: user.nombre,

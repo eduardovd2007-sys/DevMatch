@@ -11,6 +11,7 @@ import { getSystemStats } from './controllers/statsController';
 import { generateTechTest, saveTechTestScore } from './controllers/evalController';
 import { getPsychometricQuestions, savePsychometricRole } from './controllers/psicometricoController';
 import { getNotifications, markAsRead } from './controllers/notificacionController';
+import { verifyToken } from './middlewares/authMiddleware';
 
 dotenv.config();
 
@@ -27,7 +28,7 @@ app.get('/', (req, res) => {
 app.post('/api/register', registerUser);
 app.post('/api/login', loginUser);
 app.post('/api/projects', createProject);
-app.get('/api/projects', getAllProjects);
+app.get('/api/projects', verifyToken, getAllProjects);
 app.get('/api/projects/:id', getProjectById);
 app.put('/api/projects/:id/status', updateProjectStatus);
 app.delete('/api/projects/:id', deleteProject);
@@ -47,7 +48,7 @@ app.post('/api/skills', createSkill);
 app.post('/api/users/skills', assignSkillToUser);
 app.post('/api/projects/skills', assignSkillToProject);
 
-app.get('/api/users/:id/matches', getMatchesForUser);
+app.get('/api/users/:id/matches', verifyToken, getMatchesForUser);
 
 app.get('/api/users/:id', getUserProfile);
 app.put('/api/users/:id', updateUserProfile);
