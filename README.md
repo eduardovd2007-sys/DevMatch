@@ -40,3 +40,5 @@ La plataforma se encuentra en fase de producción. La API central de DevMatch se
 ## 💡 Motivación
 
 Este sistema fue desarrollado como respuesta a la necesidad de optimizar la conformación de equipos de trabajo en entornos académicos, asegurando que los perfiles se complementen tanto a nivel técnico (Hard Skills) como a nivel humano y organizacional (Soft Skills y Roles Belbin).
+
+<!-- Editado por Fabricio Ra�l Franco C�rdova -->
